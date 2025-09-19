@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas1 - Java Script</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            text-align: center;
+        }
+        h2 {
+            margin-top: 25px;
+            font-size: 20;
+            text-shadow: 0 0 10px cyan, 0 0 20px blue;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+        .card {
+            margin: 20px auto;
+            padding: 15px;
+            width: 100%;
+            max-width: 350px; /* <-- biar nggak terlalu besar */
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            box-shadow: 0 0 12px cyan;
+        }
+        label {
+            display: block;
+            margin: 8px 0 4px;
+            text-align: left;
+        }
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: cyan;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #00ffff;
+            box-shadow: 0 0 10px cyan;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px #fff, 0 0 10px #0ff;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <h2>Menghitung Luas Bangun Datar</h2>
+    <div class="container">
+        
+        <!-- Persegi Panjang -->
+        <div class="card">
+            <h3>Persegi Panjang</h3>
+            <label>Panjang:</label>
+            <input type="number" id="panjang">
+            <label>Lebar:</label>
+            <input type="number" id="lebar">
+            <button onclick="hitungPersegiPanjang()">Hitung</button>
+            <div class="result" id="hasil-persegi-panjang"></div>
+        </div>
+
+        <!-- Bujur Sangkar -->
+        <div class="card">
+            <h3>Bujur Sangkar</h3>
+            <label>Sisi:</label>
+            <input type="number" id="sisi">
+            <button onclick="hitungBujurSangkar()">Hitung</button>
+            <div class="result" id="hasil-bujur-sangkar"></div>
+        </div>
+      
+        <!-- Segitiga -->
+        <div class="card">
+            <h3>Segitiga</h3>
+            <label>Alas:</label>
+            <input type="number" id="alas">
+            <label>Tinggi:</label>
+            <input type="number" id="tinggi">
+            <button onclick="hitungSegitiga()">Hitung</button>
+            <div class="result" id="hasil-segitiga"></div>
+        </div>
+      
+    </div>
+
+    <footer>✨Amelia Ardhana Riswadi - Politekik Negeri Sriwijaya✨</footer>
+    <script>
+        //Luas Persegi Panjang (panjang * lebar)
+        function luasPersegiPanjang(panjang, lebar) {
+            return panjang * lebar;
+        }
+        function hitungPersegiPanjang() {
+        let p = document.getElementById("panjang").value;
+        let l = document.getElementById("lebar").value;
+            if (p && l) {
+            document.getElementById("hasil-persegi-panjang").innerHTML =
+            "Luas = " + luasPersegiPanjang(p, l);
+            } 
+            else {
+            document.getElementById("hasil-persegi-panjang").innerHTML =
+            "⚠️ Lengkapi panjang & lebar!";
+        }
+        }
+
+        //Luas bujur sangkar (sisi * sisi)
+        function luasBujurSangkar(sisi) {
+            return sisi * sisi;
+        }
+        function hitungBujurSangkar() {
+        let s = document.getElementById("sisi").value;
+            if (s) {
+            document.getElementById("hasil-bujur-sangkar").innerHTML =
+            "Luas = " + luasBujurSangkar(s);
+            } 
+            else {
+            document.getElementById("hasil-bujur-sangkar").innerHTML =
+            "⚠️ Masukkan nilai sisi!";
+            }
+        }
+
+        //Luas Segitiga (1/2 * alas * tinggi)
+        function luasSegitiga(alas,tinggi) {
+            return 0.5 * alas * tinggi;
+        }
+        function hitungSegitiga() {
+        let a = document.getElementById("alas").value;
+        let t = document.getElementById("tinggi").value;
+            if (a && t) {
+            document.getElementById("hasil-segitiga").innerHTML =
+            "Luas = " + luasSegitiga(a, t);
+            } 
+            else {
+            document.getElementById("hasil-segitiga").innerHTML =
+            "⚠️ Lengkapi alas & tinggi!";
+            }
+        }
+    </script>
+</body>
+</html>
